@@ -1,0 +1,31 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment files: real values stay on each machine, only the template is committed
+.env
+.env.*
+!.env.example
+
+# Local backups and database dumps made during development
+.backup-*/
+.backup-*.sql
+*.sql
+*.dump
+.demo-data-ids.json
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Internal reference material (meeting screenshots, recordings, client sheets) – do not ship
+Screenshot*.png
+SW- Screen Recordings/
+assets/reference/
+*.mp4
+*.mov
+*.xls
+*.xlsx

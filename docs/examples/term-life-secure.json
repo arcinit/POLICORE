@@ -1,0 +1,622 @@
+{
+  "productName": "Term Life Secure",
+  "status": "active",
+  "activeRole": "admin",
+  "access": {
+    "screens": true,
+    "rules": true,
+    "rating": false
+  },
+  "modules": [
+    {
+      "id": "MOD-01",
+      "name": "Buy term life cover",
+      "description": "Get a term life insurance quote online.",
+      "outcome": "quote"
+    }
+  ],
+  "references": [
+    {
+      "id": "gender",
+      "name": "Gender",
+      "values": [
+        "Male",
+        "Female",
+        "Other"
+      ]
+    },
+    {
+      "id": "yes-no",
+      "name": "Yes / No",
+      "values": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "occupation",
+      "name": "Occupation",
+      "values": [
+        "Salaried",
+        "Self-employed",
+        "Homemaker",
+        "Student"
+      ]
+    },
+    {
+      "id": "payout",
+      "name": "Payout",
+      "values": [
+        "Lump sum",
+        "Monthly income"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "SCR-01",
+      "moduleId": "MOD-01",
+      "name": "About you",
+      "description": "Tell us about yourself.",
+      "kind": "form",
+      "columns": 2,
+      "visibleWhen": {
+        "logic": "all",
+        "conditions": []
+      },
+      "api": {
+        "enabled": false,
+        "method": "GET",
+        "url": "",
+        "body": "",
+        "mapping": []
+      },
+      "fields": [
+        {
+          "id": "fullName",
+          "label": "Full name",
+          "type": "Text",
+          "required": true,
+          "minLength": 3,
+          "placeholder": "e.g. Kavya Iyer",
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "gender",
+          "label": "Gender",
+          "type": "Dropdown",
+          "referenceId": "gender",
+          "required": true,
+          "placeholder": "Select",
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "age",
+          "label": "Your age",
+          "type": "Number",
+          "required": true,
+          "min": 18,
+          "max": 65,
+          "placeholder": "e.g. 30",
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "smoker",
+          "label": "Do you smoke or chew tobacco?",
+          "type": "Radio button",
+          "referenceId": "yes-no",
+          "required": true,
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "occupation",
+          "label": "Occupation",
+          "type": "Dropdown",
+          "referenceId": "occupation",
+          "required": true,
+          "placeholder": "Select",
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "annualIncome",
+          "label": "Annual income (₹)",
+          "type": "Number",
+          "required": true,
+          "min": 0,
+          "max": 100000000,
+          "placeholder": "e.g. 1200000",
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": [
+              {
+                "field": "occupation",
+                "operator": "in",
+                "value": "Salaried,Self-employed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SCR-02",
+      "moduleId": "MOD-01",
+      "name": "Your cover",
+      "description": "Choose your life cover.",
+      "kind": "form",
+      "columns": 2,
+      "visibleWhen": {
+        "logic": "all",
+        "conditions": []
+      },
+      "api": {
+        "enabled": false,
+        "method": "GET",
+        "url": "",
+        "body": "",
+        "mapping": []
+      },
+      "fields": [
+        {
+          "id": "sumAssured",
+          "label": "Life cover (₹)",
+          "type": "Number",
+          "required": true,
+          "min": 2500000,
+          "max": 200000000,
+          "placeholder": "e.g. 10000000",
+          "helpText": "Between ₹25 lakh and ₹20 crore.",
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "policyTerm",
+          "label": "Cover for how many years?",
+          "type": "Number",
+          "required": true,
+          "min": 10,
+          "max": 40,
+          "placeholder": "e.g. 30",
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "payout",
+          "label": "How should your family receive the money?",
+          "type": "Radio button",
+          "referenceId": "payout",
+          "required": true,
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        },
+        {
+          "id": "accidentalDeath",
+          "label": "Add accidental death benefit? (+₹1,200)",
+          "type": "Radio button",
+          "referenceId": "yes-no",
+          "required": true,
+          "width": 1,
+          "options": [],
+          "visibleWhen": {
+            "logic": "all",
+            "conditions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "SCR-03",
+      "moduleId": "MOD-01",
+      "name": "Your quote",
+      "description": "Here is your yearly premium.",
+      "kind": "summary",
+      "columns": 2,
+      "visibleWhen": {
+        "logic": "all",
+        "conditions": []
+      },
+      "api": {
+        "enabled": false,
+        "method": "GET",
+        "url": "",
+        "body": "",
+        "mapping": []
+      },
+      "fields": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-01",
+      "name": "Students cannot buy alone",
+      "scope": "SCR-01",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "occupation",
+          "operator": "equals",
+          "value": "Student"
+        }
+      ],
+      "action": "block",
+      "actionValue": "Students can't buy term cover on their own yet. Our advisor can help you with other options.",
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-02",
+      "name": "Age 31 to 40 loading",
+      "scope": "any",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "age",
+          "operator": "greaterEqual",
+          "value": "31"
+        },
+        {
+          "field": "age",
+          "operator": "lessEqual",
+          "value": "40"
+        }
+      ],
+      "action": "multiply",
+      "actionValue": 1.4,
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-03",
+      "name": "Age 41 to 50 loading",
+      "scope": "any",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "age",
+          "operator": "greaterEqual",
+          "value": "41"
+        },
+        {
+          "field": "age",
+          "operator": "lessEqual",
+          "value": "50"
+        }
+      ],
+      "action": "multiply",
+      "actionValue": 2.2,
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-04",
+      "name": "Age 51 and above loading",
+      "scope": "any",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "age",
+          "operator": "greaterEqual",
+          "value": "51"
+        }
+      ],
+      "action": "multiply",
+      "actionValue": 3.5,
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-05",
+      "name": "Smoker loading",
+      "scope": "any",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "smoker",
+          "operator": "equals",
+          "value": "Yes"
+        }
+      ],
+      "action": "multiply",
+      "actionValue": 1.8,
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-06",
+      "name": "Long term loading (over 30 years)",
+      "scope": "any",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "policyTerm",
+          "operator": "greater",
+          "value": "30"
+        }
+      ],
+      "action": "multiply",
+      "actionValue": 1.15,
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-07",
+      "name": "Monthly income payout",
+      "scope": "any",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "payout",
+          "operator": "equals",
+          "value": "Monthly income"
+        }
+      ],
+      "action": "multiply",
+      "actionValue": 1.05,
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-08",
+      "name": "Cover limit for income below ₹5 lakh",
+      "scope": "SCR-02",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "annualIncome",
+          "operator": "less",
+          "value": "500000"
+        },
+        {
+          "field": "sumAssured",
+          "operator": "greater",
+          "value": "10000000"
+        }
+      ],
+      "action": "validate",
+      "actionValue": "With an income below ₹5 lakh, cover is limited to ₹1 crore.",
+      "target": "sumAssured",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-09",
+      "name": "Cover of ₹5 crore or more needs a medical",
+      "scope": "any",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "sumAssured",
+          "operator": "greaterEqual",
+          "value": "50000000"
+        }
+      ],
+      "action": "set",
+      "actionValue": "medical_check",
+      "target": "",
+      "dependency": "",
+      "enabled": true
+    },
+    {
+      "id": "R-10",
+      "name": "High cover above age 50",
+      "scope": "SCR-02",
+      "logic": "all",
+      "conditions": [
+        {
+          "field": "age",
+          "operator": "greater",
+          "value": "50"
+        }
+      ],
+      "action": "block",
+      "actionValue": "Cover of ₹5 crore or more above age 50 needs a medical exam at home first. Our team will call you.",
+      "target": "",
+      "dependency": "R-09",
+      "enabled": true
+    }
+  ],
+  "rating": {
+    "valueField": "sumAssured",
+    "baseRate": 0.08,
+    "minimumPremium": 3000,
+    "currency": "INR",
+    "fees": [
+      {
+        "label": "Accidental death benefit",
+        "field": "accidentalDeath",
+        "operator": "equals",
+        "value": "Yes",
+        "amount": 1200
+      }
+    ],
+    "addons": [
+      {
+        "id": "waiver",
+        "label": "Premium waiver",
+        "description": "Future premiums waived on disability or critical illness.",
+        "amount": 1500
+      },
+      {
+        "id": "terminal",
+        "label": "Terminal illness payout",
+        "description": "Get the cover early on a terminal diagnosis.",
+        "amount": 800
+      }
+    ]
+  },
+  "screenMappings": [
+    {
+      "product": "Term Life Secure",
+      "productId": "",
+      "journey": "Online term quote",
+      "channel": "Web quote",
+      "screenIds": [
+        "SCR-01",
+        "SCR-02",
+        "SCR-03"
+      ]
+    },
+    {
+      "product": "Term Life Secure",
+      "productId": "",
+      "journey": "Advisor-assisted quote",
+      "channel": "Agent portal",
+      "screenIds": [
+        "SCR-01",
+        "SCR-02",
+        "SCR-03"
+      ]
+    }
+  ],
+  "documentTemplates": [
+    {
+      "id": "DOC-01",
+      "name": "Benefit illustration",
+      "type": "Product document",
+      "status": "Active",
+      "fields": [
+        "Customer details",
+        "Product values"
+      ]
+    },
+    {
+      "id": "DOC-02",
+      "name": "Policy schedule",
+      "type": "Product document",
+      "status": "Active",
+      "fields": [
+        "Customer details",
+        "Product values"
+      ]
+    }
+  ],
+  "storefront": {
+    "category": "Life",
+    "tagline": "Protect your family's future with term cover from several insurers."
+  },
+  "plans": [
+    {
+      "id": "PLN-01",
+      "insurer": "Kestrel Life",
+      "name": "iSecure Term",
+      "badge": "Popular",
+      "stars": 4.8,
+      "factor": 1,
+      "baseRate": "",
+      "minimumPremium": "",
+      "highlights": [
+        "99.2% claims settled",
+        "Cover up to age 85"
+      ],
+      "included": [
+        "terminal"
+      ],
+      "eligibleWhen": {
+        "logic": "all",
+        "conditions": []
+      },
+      "declineMessage": ""
+    },
+    {
+      "id": "PLN-02",
+      "insurer": "Bluepeak Life",
+      "name": "Smart Term",
+      "badge": "Best value",
+      "stars": 4.6,
+      "factor": 0.88,
+      "baseRate": "",
+      "minimumPremium": "",
+      "highlights": [
+        "Online medical check",
+        "Special rate for women"
+      ],
+      "included": [],
+      "eligibleWhen": {
+        "logic": "all",
+        "conditions": [
+          {
+            "field": "smoker",
+            "operator": "equals",
+            "value": "No"
+          }
+        ]
+      },
+      "declineMessage": "Smart Term is for non-smokers only."
+    },
+    {
+      "id": "PLN-03",
+      "insurer": "Harborline Life",
+      "name": "Term Plus",
+      "badge": "",
+      "stars": 4.3,
+      "factor": 1.05,
+      "baseRate": "",
+      "minimumPremium": "",
+      "highlights": [
+        "Return of premium option",
+        "Joint life cover"
+      ],
+      "included": [
+        "waiver",
+        "terminal"
+      ],
+      "eligibleWhen": {
+        "logic": "all",
+        "conditions": [
+          {
+            "field": "age",
+            "operator": "lessEqual",
+            "value": "55"
+          }
+        ]
+      },
+      "declineMessage": "Term Plus is for people aged 55 or under."
+    }
+  ]
+}

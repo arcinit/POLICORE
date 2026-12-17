@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Insure | Compare and buy insurance</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300543E'/%3E%3Cpath d='M16 6l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z' fill='%23D7F8E8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="store.css" />
+</head>
+<body>
+  <!--
+    Customer storefront. Everything on it comes from the products built in the Product Studio:
+    the home page lists every active product, each product runs its own screens, fields, validation,
+    APIs and rules, and the quote page compares the product's plans (Plans & add-ons in the studio).
+    "Northstar Insure" is a demo brand.
+  -->
+  <header class="st-header">
+    <div class="st-wrap st-header-row">
+      <a class="st-brand" href="#/"><span class="st-logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="8" fill="#00543E"/><path d="M16 6.5l7.5 3.2v5.6c0 4.7-3.2 8.2-7.5 9.6-4.3-1.4-7.5-4.9-7.5-9.6V9.7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12.6 16l2.4 2.4 4.4-4.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Northstar <em>Insure</em></strong><small>INSURANCE MADE SIMPLE</small></span></a>
+      <nav class="st-nav" id="storeNav" aria-label="Product categories"></nav>
+    </div>
+  </header>
+  <main id="app" class="st-main" tabindex="-1"></main>
+  <div class="st-toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="engine.js"></script>
+  <script src="store.js"></script>
+</body>
+</html>
